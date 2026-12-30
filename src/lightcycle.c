@@ -226,6 +226,6 @@ static void setSpriteAnim(LightCycle *lightCycle) {
 
 static RibbonStep *createRibbonStep(RibbonSegment *segment, GridMovable *movable) {
 
-    return RIBBONS_createRibbonStep(segment, movable->object.mapPos,
+    return RIBBONS_createStep(segment, movable->object.mapPos,
                                     movable->gridPosDelta < 50); // first
 }

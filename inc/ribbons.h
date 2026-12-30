@@ -11,26 +11,21 @@
 
 #include "fwk/doubly_linked_list.h"
 
-// Forward declaration
 typedef struct Ribbon Ribbon;
 typedef struct RibbonSegment RibbonSegment;
 
-typedef enum {
-    JETWALL_RED = 0,
-    JETWALL_GREEN = 1,
-    JETWALL_FLASH = 2
-} RibbonType;
+typedef enum { JETWALL_RED = 0, JETWALL_GREEN = 1, JETWALL_FLASH = 2 } RibbonType;
 
 extern u16 ribbonVramBaseTile;
 
 typedef struct {
-    RibbonSegment* segment;
+    RibbonSegment *segment;
     V2s16 mapPos;
     bool first;
 } RibbonStep;
 
 struct RibbonSegment {
-    Ribbon* ribbon;
+    Ribbon *ribbon;
     u8 direction;
     V2s16 mapPosBegin;
     V2s16 mapPosEnd;
@@ -41,18 +36,16 @@ struct Ribbon {
     u16 baseTile;
     RibbonType type;
     DLL segments;
-    RibbonStep* stepTZero;
-    RibbonStep* stepTMinus;
+    RibbonStep *stepTZero;
+    RibbonStep *stepTMinus;
 };
 
 // Ribbon management functions
 void RIBBONS_init(u16 vramBaseTile);
 void RIBBONS_initRibbon(Ribbon *ribbon, RibbonType type, u8 direction, V2s16 mapPos);
 void RIBBONS_clearRibbon(Ribbon *ribbon);
-RibbonSegment* RIBBONS_beginSegment(Ribbon *ribbon, u8 direction, V2s16 mapPosBegin);
-
-// Ribbon step functions
-RibbonStep *RIBBONS_createRibbonStep(RibbonSegment* segment, V2s16 mapPos, bool first);
-void RIBBONS_releaseRibbonStep(RibbonStep *step);
+RibbonSegment *RIBBONS_beginSegment(Ribbon *ribbon, u8 direction, V2s16 mapPosBegin);
+RibbonStep *RIBBONS_createStep(RibbonSegment *segment, V2s16 mapPos, bool first);
+void RIBBONS_releaseStep(RibbonStep *step);
 
 #endif /* INC_RIBBONS_H_ */

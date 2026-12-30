@@ -80,7 +80,7 @@ static void releaseRibbonSegment(RibbonSegment *segment) {
     // Release all steps in the segment
     DLLNode *node = segment->steps.first;
     while (node) {
-        RIBBONS_releaseRibbonStep((RibbonStep *)node->e);
+        RIBBONS_releaseStep((RibbonStep *)node->e);
         node = node->next;
     }
 
@@ -108,7 +108,7 @@ RibbonSegment *RIBBONS_beginSegment(Ribbon *ribbon, u8 direction, V2s16 mapPosBe
     return newSegment;
 }
 
-RibbonStep *RIBBONS_createRibbonStep(RibbonSegment *segment, V2s16 mapPos, bool first) {
+RibbonStep *RIBBONS_createStep(RibbonSegment *segment, V2s16 mapPos, bool first) {
     RibbonStep *step = MEM_alloc(sizeof(RibbonStep));
     if (!step) {
         return NULL;
@@ -123,7 +123,7 @@ RibbonStep *RIBBONS_createRibbonStep(RibbonSegment *segment, V2s16 mapPos, bool 
     return step;
 }
 
-void RIBBONS_releaseRibbonStep(RibbonStep *step) {
+void RIBBONS_releaseStep(RibbonStep *step) {
     if (step) {
         MEM_free(step);
     }
